@@ -1,121 +1,50 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import Card from './components/Card'
+import KpiCard from './components/KpiCard'
+import Counter from './components/Counter'
+import UnitToggle from './components/UnitToggle'
+import FilteredList from './components/FilteredList'
+import { kpiData, earthquakes, CATEGORIES } from './data/mockEarthquake'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const strongestEvent = earthquakes.reduce((max, event) =>
+      event.mag > max.mag ? event : max
+  )
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      <div className="min-h-screen bg-slate-50 p-6">
+        <header className="mx-auto mb-6 max-w-5xl">
+          <h1 className="text-2xl font-bold text-slate-900">Earthquake Dashboard</h1>
+          <p className="text-sm text-slate-500">Mock data · USGS-like structure</p>
+        </header>
 
-      <div className="ticks"></div>
+        <main className="mx-auto max-w-5xl space-y-6">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {kpiData.map((kpi) => (
+                <KpiCard
+                    key={kpi.id}
+                    title={kpi.title}
+                    value={kpi.value}
+                    change={kpi.change}
+                    trend={kpi.trend}
+                />
+            ))}
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+          <div className="grid gap-6 md:grid-cols-2">
+            <Card title="Alert threshold">
+              <Counter label="Notify me for magnitude ≥" initialValue={5} min={0} max={10} />
+            </Card>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+            <Card title="Depth units">
+              <UnitToggle depthKm={strongestEvent.depthKm} />
+            </Card>
+          </div>
+
+          <Card title="Recent events">
+            <FilteredList events={earthquakes} categories={CATEGORIES} />
+          </Card>
+        </main>
+      </div>
   )
 }
 
