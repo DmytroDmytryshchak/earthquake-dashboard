@@ -22,7 +22,7 @@ function FilteredList({ events, categories }) {
                 ))}
             </select>
 
-            <ul className="mt-4 divide-y divide-slate-100">
+            <ul className="mt-4 max-h-72 divide-y divide-slate-100 overflow-y-auto">
                 {visibleEvents.map((event) => (
                     <li key={event.id} className="flex items-center justify-between py-2.5">
                         <div>
