@@ -1,25 +1,18 @@
-import { useEffect, useState } from 'react'
-import { fetchEarthquakes } from '../api/earthquakeApi'
+import { useMemo } from 'react'
+import { useFetch } from './useFetch'
+import { buildEarthquakesUrl, normalizeEarthquakes } from '../api/earthquakeApi'
+import { filterByPlace } from '../utils/filterEvents'
 
-export function useEarthquakes() {
-    const [events, setEvents] = useState([])
-    const [isLoading, setIsLoading] = useState(true)
-    const [error, setError] = useState(null)
+export function useEarthquakes({ search, minMagnitude, days, limit }) {
+    const url = useMemo(
+        () => buildEarthquakesUrl({ minMagnitude, days, limit }),
+        [minMagnitude, days, limit]
+    )
 
-    useEffect(() => {
-        const controller = new AbortController()
+    const { data, loading, error } = useFetch(url)
 
-        fetchEarthquakes(controller.signal)
-            .then(setEvents)
-            .catch((err) => {
-                if (err.name !== 'AbortError') setError(err.message)
-            })
-            .finally(() => {
-                if (!controller.signal.aborted) setIsLoading(false)
-            })
+    const allEvents = useMemo(() => (data ? normalizeEarthquakes(data) : []), [data])
+    const events = useMemo(() => filterByPlace(allEvents, search), [allEvents, search])
 
-        return () => controller.abort()
-    }, [])
-
-    return { events, isLoading, error }
+    return { events, isLoading: loading, error }
 }

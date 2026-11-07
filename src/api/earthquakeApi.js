@@ -1,6 +1,26 @@
 import { getCategory } from '../utils/magnitude'
 
-const USGS_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson'
+const BASE_URL = 'https://earthquake.usgs.gov/fdsnws/event/1/query'
+const DAY_MS = 24 * 60 * 60 * 1000
+
+export function buildEarthquakesUrl({ minMagnitude, days, limit }) {
+    const startTime = new Date(Date.now() - Number(days) * DAY_MS)
+        .toISOString()
+        .slice(0, 19)
+
+    const params = new URLSearchParams({
+        format: 'geojson',
+        orderby: 'time',
+        starttime: startTime,
+        limit,
+    })
+
+    if (minMagnitude !== '') {
+        params.set('minmagnitude', minMagnitude)
+    }
+
+    return `${BASE_URL}?${params}`
+}
 
 function normalizeFeature(feature) {
     const [lon, lat, depthKm] = feature.geometry.coordinates
@@ -18,14 +38,8 @@ function normalizeFeature(feature) {
     }
 }
 
-export async function fetchEarthquakes(signal) {
-    const response = await fetch(USGS_URL, { signal })
-
-    if (!response.ok) {
-        throw new Error(`USGS request failed with status ${response.status}`)
-    }
-
-    const data = await response.json()
-
-    return data.features.filter((feature) => feature.properties.mag !== null).map(normalizeFeature)
+export function normalizeEarthquakes(geojson) {
+    return geojson.features
+        .filter((feature) => feature.properties.mag !== null)
+        .map(normalizeFeature)
 }
