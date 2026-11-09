@@ -1,13 +1,7 @@
 import SortableTh from './SortableTh'
+import { formatTime } from '../utils/formatTime'
 
-function formatTime(timestamp) {
-    return new Date(timestamp).toLocaleString('uk-UA', {
-        dateStyle: 'short',
-        timeStyle: 'short',
-    })
-}
-
-function EarthquakesTable({ events, sort, onSort }) {
+function EarthquakesTable({ events, sort, onSort, onRowClick }) {
     return (
         <div className="max-h-96 overflow-auto">
             <table className="w-full text-left text-sm">
@@ -22,7 +16,13 @@ function EarthquakesTable({ events, sort, onSort }) {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                 {events.map((event) => (
-                    <tr key={event.id}>
+                    <tr
+                        key={event.id}
+                        tabIndex={0}
+                        onClick={() => onRowClick(event.id)}
+                        onKeyDown={(e) => e.key === 'Enter' && onRowClick(event.id)}
+                        className="cursor-pointer hover:bg-slate-50"
+                    >
                         <td className="whitespace-nowrap py-2 pr-4 text-slate-600">
                             {formatTime(event.time)}
                         </td>
