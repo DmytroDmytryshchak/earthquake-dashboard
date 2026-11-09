@@ -1,11 +1,14 @@
 import { Controller } from 'react-hook-form'
 import ControlledSelect from './ControlledSelect'
+import { useFilters } from '../hooks/useFilters'
 import { PERIOD_OPTIONS, LIMIT_OPTIONS } from '../utils/filters'
 
 const inputClass =
     'rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900'
 
-function FiltersForm({ control, onReset }) {
+function FiltersForm() {
+    const { control, resetFilters } = useFilters()
+
     return (
         <form onSubmit={(event) => event.preventDefault()}
             className="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-5"
@@ -29,7 +32,7 @@ function FiltersForm({ control, onReset }) {
             <ControlledSelect control={control} name="days" label="Period" options={PERIOD_OPTIONS} />
             <ControlledSelect control={control} name="limit" label="Limit" options={LIMIT_OPTIONS} />
 
-            <button type="button" onClick={onReset} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+            <button type="button" onClick={resetFilters} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
                 Reset filters
             </button>
         </form>
