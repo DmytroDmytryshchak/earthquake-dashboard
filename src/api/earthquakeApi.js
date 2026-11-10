@@ -43,3 +43,31 @@ export function normalizeEarthquakes(geojson) {
         .filter((feature) => feature.properties.mag !== null)
         .map(normalizeFeature)
 }
+
+export function buildEventUrl(id) {
+    const params = new URLSearchParams({ format: 'geojson', eventid: id })
+    return `${BASE_URL}?${params}`
+}
+
+export function normalizeEventDetails(feature) {
+    const [lon, lat, depthKm] = feature.geometry.coordinates
+    const props = feature.properties
+
+    return {
+        id: feature.id,
+        place: props.place ?? 'Unknown region',
+        mag: props.mag,
+        magType: props.magType,
+        category: props.mag === null ? 'Unknown' : getCategory(props.mag),
+        depthKm,
+        lat,
+        lon,
+        time: props.time,
+        updated: props.updated,
+        status: props.status,
+        tsunami: props.tsunami === 1,
+        felt: props.felt,
+        significance: props.sig,
+        url: props.url,
+    }
+}

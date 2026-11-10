@@ -1,15 +1,21 @@
-import DashboardContainer from './components/DashboardContainer'
+import { Route, Routes } from 'react-router'
+import Layout from './components/Layout'
+import HomePage from './pages/HomePage'
+import EventPage from './pages/EventPage'
+import NotFoundPage from './pages/NotFoundPage'
+import { useApplyTheme } from './hooks/useApplyTheme'
 
 function App() {
-    return (
-        <div className="min-h-screen bg-slate-50 p-6">
-            <header className="mx-auto mb-6 max-w-5xl">
-                <h1 className="text-2xl font-bold text-slate-900">Earthquake Dashboard</h1>
-                <p className="text-sm text-slate-500">Live data · USGS earthquake catalog</p>
-            </header>
+    useApplyTheme()
 
-            <DashboardContainer />
-        </div>
+    return (
+        <Routes>
+            <Route element={<Layout />}>
+                <Route index element={<HomePage />} />
+                <Route path="event/:id" element={<EventPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Route>
+        </Routes>
     )
 }
 
