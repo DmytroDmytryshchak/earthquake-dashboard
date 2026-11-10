@@ -2,11 +2,11 @@ import AsyncContent from '../components/AsyncContent'
 import Card from '../components/Card'
 import DashboardContent from '../components/DashboardContent'
 import FiltersForm from '../components/FiltersForm'
+import { useDebouncedFilters } from '../hooks/useDebouncedFilters'
 import { useEarthquakes } from '../hooks/useEarthquakes'
-import { useFilters } from '../hooks/useFilters'
 
 function DashboardContainer() {
-    const { debouncedFilters } = useFilters()
+    const debouncedFilters = useDebouncedFilters()
     const { events, isLoading, error } = useEarthquakes(debouncedFilters)
 
     return (
