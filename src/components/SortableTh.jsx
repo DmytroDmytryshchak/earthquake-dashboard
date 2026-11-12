@@ -1,17 +1,14 @@
+import { TableCell, TableSortLabel } from '@mui/material'
+
 function SortableTh({ label, sortKey, sort, onSort }) {
     const isActive = sort.key === sortKey
-    const arrow = isActive ? (sort.direction === 'asc' ? '▲' : '▼') : ''
 
     return (
-        <th className="py-2 pr-4 font-medium">
-            <button
-                onClick={() => onSort(sortKey)}
-                className="inline-flex items-center gap-1 hover:text-slate-900"
-            >
+        <TableCell sortDirection={isActive ? sort.direction : false}>
+            <TableSortLabel active={isActive} direction={isActive ? sort.direction : 'desc'} onClick={() => onSort(sortKey)}>
                 {label}
-                <span className="w-3 text-xs">{arrow}</span>
-            </button>
-        </th>
+            </TableSortLabel>
+        </TableCell>
     )
 }
 

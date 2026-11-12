@@ -1,19 +1,27 @@
+import { Button, IconButton } from '@mui/material'
+import StarIcon from '@mui/icons-material/Star'
+import StarBorderIcon from '@mui/icons-material/StarBorder'
+
 function FavoriteButton({ isFavorite, onToggle, withLabel = false }) {
+    const icon = isFavorite ? <StarIcon /> : <StarBorderIcon />
+    const label = isFavorite ? 'Remove from favorites' : 'Add to favorites'
+
+    if (withLabel) {
+        return (
+            <Button onClick={onToggle} aria-pressed={isFavorite} color="warning" variant={isFavorite ? 'contained' : 'outlined'}
+                startIcon={icon}
+            >
+                {isFavorite ? 'In favorites' : 'Add to favorites'}
+            </Button>
+        )
+    }
+
     return (
-        <button type="button" onClick={onToggle}
-            aria-pressed={isFavorite}
-            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-            className={`rounded-lg px-2 py-1 text-lg leading-none hover:bg-slate-100 ${
-                isFavorite ? 'text-amber-500' : 'text-slate-400'
-            }`}
+        <IconButton onClick={onToggle} aria-pressed={isFavorite} aria-label={label} color={isFavorite ? 'warning' : 'default'}
+            size="small"
         >
-            {isFavorite ? '★' : '☆'}
-            {withLabel && (
-                <span className="ml-2 text-sm">
-          {isFavorite ? 'In favorites' : 'Add to favorites'}
-        </span>
-            )}
-        </button>
+            {icon}
+        </IconButton>
     )
 }
 
