@@ -1,16 +1,20 @@
+import { IconButton, Tooltip } from '@mui/material'
+import DarkModeIcon from '@mui/icons-material/DarkMode'
+import LightModeIcon from '@mui/icons-material/LightMode'
 import { useAppStore } from '../store/useAppStore'
 import { selectTheme, selectToggleTheme } from '../store/selectors'
 
 function ThemeToggle() {
     const theme = useAppStore(selectTheme)
     const toggleTheme = useAppStore(selectToggleTheme)
+    const isDark = theme === 'dark'
 
     return (
-        <button onClick={toggleTheme}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
-        >
-            {theme === 'dark' ? '☀ Light' : '🌙 Dark'}
-        </button>
+        <Tooltip title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}>
+            <IconButton onClick={toggleTheme} aria-label="Toggle theme">
+                {isDark ? <LightModeIcon /> : <DarkModeIcon />}
+            </IconButton>
+        </Tooltip>
     )
 }
 
