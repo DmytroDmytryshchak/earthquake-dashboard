@@ -1,4 +1,6 @@
-import { Link, useParams } from 'react-router'
+import { Link as RouterLink, useParams } from 'react-router'
+import { Box, Button } from '@mui/material'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import AsyncContent from '../components/AsyncContent'
 import EventDetails from '../components/EventDetails'
 import EventNotFound from '../components/EventNotFound'
@@ -15,14 +17,14 @@ function EventPage() {
 
     return (
         <>
-            <div className="flex items-center justify-between">
-                <Link to="/" className="text-sm text-slate-600 hover:text-slate-900">
-                    ← Back to dashboard
-                </Link>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Button component={RouterLink} to="/" startIcon={<ArrowBackIcon />}>
+                    Back to dashboard
+                </Button>
                 {event && (
                     <FavoriteButton isFavorite={isFavorite} onToggle={() => toggleFavorite(id)} withLabel/>
                 )}
-            </div>
+            </Box>
 
             <AsyncContent isLoading={isLoading} error={null} isEmpty={false}>
                 {event ? <EventDetails event={event} /> : <EventNotFound id={id} reason={error} />}

@@ -1,11 +1,15 @@
+import { Card as MuiCard, CardContent, Typography } from '@mui/material'
+
 function Card({ title, children }) {
     return (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-                {title}
-            </h2>
-            {children}
-        </section>
+        <MuiCard variant="outlined">
+            <CardContent>
+                <Typography variant="overline" component="h2" color="text.secondary" sx={{ display: 'block', mb: 2 }}>
+                    {title}
+                </Typography>
+                {children}
+            </CardContent>
+        </MuiCard>
     )
 }
 

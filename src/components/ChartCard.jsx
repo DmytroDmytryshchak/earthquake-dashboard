@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import ChartTypeSwitch from './ChartTypeSwitch.jsx'
+import { Stack, Typography } from '@mui/material'
+import ChartTypeSwitch from './ChartTypeSwitch'
 import DistributionChart from './DistributionChart'
 import { useAppStore } from '../store/useAppStore'
 import { selectChartType, selectSetChartType } from '../store/selectors'
@@ -13,15 +14,15 @@ function ChartCard({ events }) {
     const data = useMemo(() => getMagnitudeDistribution(events), [events])
 
     return (
-        <div className="space-y-4">
-            <ChartTypeSwitch
-                value={chartType}
-                onChange={setChartType}
-                options={CHART_TYPE_OPTIONS}
-            />
-            <p className="text-sm text-slate-500">Number of events per magnitude range</p>
-            <DistributionChart data={data} type={chartType} xKey="range" yKey="count" />
-        </div>
+        <Stack spacing={2} alignItems="flex-start">
+            <ChartTypeSwitch value={chartType} onChange={setChartType} options={CHART_TYPE_OPTIONS}/>
+            <Typography variant="body2" color="text.secondary">
+                Number of events per magnitude range
+            </Typography>
+            <div style={{ width: '100%' }}>
+                <DistributionChart data={data} type={chartType} xKey="range" yKey="count" />
+            </div>
+        </Stack>
     )
 }
 

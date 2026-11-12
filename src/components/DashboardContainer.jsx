@@ -1,3 +1,4 @@
+import { Stack } from '@mui/material'
 import AsyncContent from '../components/AsyncContent'
 import Card from '../components/Card'
 import DashboardContent from '../components/DashboardContent'
@@ -10,7 +11,7 @@ function DashboardContainer() {
     const { events, isLoading, error } = useEarthquakes(debouncedFilters)
 
     return (
-        <div className="space-y-6">
+        <Stack spacing={3}>
             <Card title="Filters">
                 <FiltersForm />
             </Card>
@@ -18,7 +19,7 @@ function DashboardContainer() {
             <AsyncContent isLoading={isLoading} error={error} isEmpty={events.length === 0}>
                 <DashboardContent events={events} />
             </AsyncContent>
-        </div>
+        </Stack>
     )
 }
 

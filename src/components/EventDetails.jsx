@@ -1,3 +1,5 @@
+import { Box, Button, Typography } from '@mui/material'
+import OpenInNewIcon from '@mui/icons-material/OpenInNew'
 import Card from './Card'
 import { formatTime } from '../utils/formatTime'
 
@@ -20,28 +22,45 @@ function EventDetails({ event }) {
 
     return (
         <Card title="Event details">
-            <div className="flex flex-wrap items-baseline gap-4">
-                <p className="text-5xl font-bold text-slate-900">
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 3 }}>
+                <Typography variant="h2" component="p" fontWeight="bold">
                     {event.mag === null ? '—' : event.mag.toFixed(1)}
-                </p>
+                </Typography>
                 <div>
-                    <p className="text-xs uppercase text-slate-500">Region</p>
-                    <p className="text-lg text-slate-900">{event.place}</p>
+                    <Typography variant="caption" color="text.secondary" sx={{ textTransform: 'uppercase' }}>
+                        Region
+                    </Typography>
+                    <Typography variant="h6" component="p">
+                        {event.place}
+                    </Typography>
                 </div>
-            </div>
+            </Box>
 
-            <dl className="mt-6 grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            <Box component="dl"
+                sx={{
+                    m: 0,
+                    mt: 4,
+                    display: 'grid',
+                    columnGap: 4,
+                    rowGap: 2,
+                    gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, 1fr)' },
+                }}
+            >
                 {rows.map((row) => (
                     <div key={row.label}>
-                        <dt className="text-sm text-slate-500">{row.label}</dt>
-                        <dd className="font-medium text-slate-900">{row.value}</dd>
+                        <Typography component="dt" variant="body2" color="text.secondary">
+                            {row.label}
+                        </Typography>
+                        <Typography component="dd" fontWeight="medium" sx={{ m: 0 }}>
+                            {row.value}
+                        </Typography>
                     </div>
                 ))}
-            </dl>
+            </Box>
 
-            <a href={event.url} target="_blank" rel="noreferrer" className="mt-6 inline-block text-sm text-blue-600 hover:underline">
-                Open on USGS ↗
-            </a>
+            <Button href={event.url} target="_blank" rel="noreferrer" endIcon={<OpenInNewIcon />} sx={{ mt: 3 }}>
+                Open on USGS
+            </Button>
         </Card>
     )
 }

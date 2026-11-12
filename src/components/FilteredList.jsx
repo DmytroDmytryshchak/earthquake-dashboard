@@ -1,43 +1,48 @@
 import { useState } from 'react'
+import {
+    Chip,
+    List,
+    ListItem,
+    ListItemText,
+    MenuItem,
+    TextField,
+    Typography,
+} from '@mui/material'
 
 function FilteredList({ events, categories }) {
     const [selectedCategory, setSelectedCategory] = useState('all')
 
     const visibleEvents =
-        selectedCategory === 'all' ? events
-            : events.filter((event) => event.category === selectedCategory)
+        selectedCategory === 'all' ? events : events.filter((event) => event.category === selectedCategory)
 
     return (
         <div>
-            <select
-                value={selectedCategory}
+            <TextField select size="small" label="Category" value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
+                sx={{ minWidth: 200 }}
             >
-                <option value="all">All categories</option>
+                <MenuItem value="all">All categories</MenuItem>
                 {categories.map((category) => (
-                    <option key={category} value={category}>
+                    <MenuItem key={category} value={category}>
                         {category}
-                    </option>
+                    </MenuItem>
                 ))}
-            </select>
+            </TextField>
 
-            <ul className="mt-4 max-h-72 divide-y divide-slate-100 overflow-y-auto">
+            <List sx={{ mt: 1, maxHeight: 288, overflowY: 'auto' }}>
                 {visibleEvents.map((event) => (
-                    <li key={event.id} className="flex items-center justify-between py-2.5">
-                        <div>
-                            <p className="text-sm font-medium text-slate-900">{event.place}</p>
-                            <p className="text-xs text-slate-500">{event.category}</p>
-                        </div>
-                        <span className="rounded-md bg-slate-100 px-2 py-1 text-sm font-bold">
-              M {event.mag.toFixed(1)}
-            </span>
-                    </li>
+                    <ListItem key={event.id} divider
+                        secondaryAction={<Chip label={`M ${event.mag.toFixed(1)}`} size="small" />}
+                    >
+                        <ListItemText primary={event.place} secondary={event.category} />
+                    </ListItem>
                 ))}
-            </ul>
+            </List>
 
             {visibleEvents.length === 0 && (
-                <p className="mt-4 text-sm text-slate-500">No events in this category.</p>
+                <Typography color="text.secondary" sx={{ mt: 2 }}>
+                    No events in this category.
+                </Typography>
             )}
         </div>
     )

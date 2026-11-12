@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Button, Stack, Typography } from '@mui/material'
 
 function Counter({ label, initialValue = 0, step = 1, min = 0, max = 10 }) {
     const [value, setValue] = useState(initialValue)
@@ -9,30 +10,21 @@ function Counter({ label, initialValue = 0, step = 1, min = 0, max = 10 }) {
 
     return (
         <div>
-            <p className="text-sm text-slate-600">{label}</p>
-            <div className="mt-3 flex items-center gap-3">
-                <button
-                    onClick={decrement}
-                    disabled={value <= min}
-                    className="h-9 w-9 rounded-lg bg-slate-100 text-lg font-bold hover:bg-slate-200 disabled:opacity-40"
-                >
+            <Typography variant="body2" color="text.secondary">
+                {label}
+            </Typography>
+            <Stack direction="row" spacing={1.5} alignItems="center" sx={{ mt: 1.5 }}>
+                <Button variant="outlined" onClick={decrement} disabled={value <= min} sx={{ minWidth: 40 }}>
                     −
-                </button>
-                <span className="w-12 text-center text-2xl font-bold">{value}</span>
-                <button
-                    onClick={increment}
-                    disabled={value >= max}
-                    className="h-9 w-9 rounded-lg bg-slate-100 text-lg font-bold hover:bg-slate-200 disabled:opacity-40"
-                >
+                </Button>
+                <Typography variant="h5" component="span" sx={{ minWidth: 48, textAlign: 'center' }}>
+                    {value}
+                </Typography>
+                <Button variant="outlined" onClick={increment} disabled={value >= max} sx={{ minWidth: 40 }}>
                     +
-                </button>
-                <button
-                    onClick={reset}
-                    className="ml-2 rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100"
-                >
-                    Reset
-                </button>
-            </div>
+                </Button>
+                <Button onClick={reset}>Reset</Button>
+            </Stack>
         </div>
     )
 }

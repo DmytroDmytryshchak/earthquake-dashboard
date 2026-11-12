@@ -1,16 +1,21 @@
-import { Link } from 'react-router'
+import { Link as RouterLink } from 'react-router'
+import { Alert, Button, Typography } from '@mui/material'
 import Card from './Card'
 
 function EventNotFound({ id, reason }) {
     return (
         <Card title="Event not found">
-            <p className="text-slate-700">
-                We could not find an earthquake with id <code className="font-bold">{id}</code>.
-            </p>
-            {reason && <p className="mt-2 text-sm text-slate-500">{reason}</p>}
-            <Link to="/" className="mt-4 inline-block text-sm text-blue-600 hover:underline">
-                ← Back to dashboard
-            </Link>
+            <Typography sx={{ mb: 2 }}>
+                We could not find an earthquake with id <strong>{id}</strong>.
+            </Typography>
+            {reason && (
+                <Alert severity="warning" sx={{ mb: 2 }}>
+                    {reason}
+                </Alert>
+            )}
+            <Button component={RouterLink} to="/" variant="contained">
+                Back to dashboard
+            </Button>
         </Card>
     )
 }
