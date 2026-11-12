@@ -1,3 +1,4 @@
+import { Box, Stack } from '@mui/material'
 import Card from './Card'
 import KpiCard from './KpiCard'
 import Counter from './Counter'
@@ -13,18 +14,30 @@ function DashboardContent({ events }) {
     const strongestEvent = findStrongestEvent(events)
 
     return (
-        <>
-            <div className="grid gap-4 sm:grid-cols-3">
+        <Stack spacing={3}>
+            <Box
+                sx={{
+                    display: 'grid',
+                    gap: 2,
+                    gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, 1fr)' },
+                }}
+            >
                 {kpis.map((kpi) => (
                     <KpiCard key={kpi.id} title={kpi.title} value={kpi.value} change={kpi.change} trend={kpi.trend}/>
                 ))}
-            </div>
+            </Box>
 
             <Card title="Magnitude distribution">
                 <ChartCard events={events} />
             </Card>
 
-            <div className="grid gap-6 md:grid-cols-2">
+            <Box
+                sx={{
+                    display: 'grid',
+                    gap: 3,
+                    gridTemplateColumns: { xs: '1fr', md: 'repeat(2, 1fr)' },
+                }}
+            >
                 <Card title="Alert threshold">
                     <Counter label="Notify me for magnitude ≥" initialValue={5} min={0} max={10} />
                 </Card>
@@ -32,7 +45,7 @@ function DashboardContent({ events }) {
                 <Card title="Depth units">
                     <UnitToggle depthKm={strongestEvent.depthKm} />
                 </Card>
-            </div>
+            </Box>
 
             <Card title="Quick filter">
                 <FilteredList events={events} categories={CATEGORIES} />
@@ -41,7 +54,7 @@ function DashboardContent({ events }) {
             <Card title="All events">
                 <EarthquakesTableContainer events={events} />
             </Card>
-        </>
+        </Stack>
     )
 }
 
