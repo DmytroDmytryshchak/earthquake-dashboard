@@ -1,3 +1,4 @@
+import { useTheme } from '@mui/material/styles'
 import {
     Area,
     AreaChart,
@@ -12,46 +13,45 @@ import {
     YAxis,
 } from 'recharts'
 
-const COLOR = '#3b82f6'
-
 const CHART_COMPONENTS = {
     bar: BarChart,
     line: LineChart,
     area: AreaChart,
 }
 
-function renderSeries(type, yKey) {
+function renderSeries(type, yKey, color) {
     switch (type) {
         case 'line':
-            return <Line type="monotone" dataKey={yKey} stroke={COLOR} strokeWidth={2} />
+            return <Line type="monotone" dataKey={yKey} stroke={color} strokeWidth={2} />
         case 'area':
             return (
-                <Area type="monotone" dataKey={yKey} stroke={COLOR} fill={COLOR} fillOpacity={0.25}/>
+                <Area type="monotone" dataKey={yKey} stroke={color} fill={color} fillOpacity={0.25} />
             )
         default:
-            return <Bar dataKey={yKey} fill={COLOR} radius={[4, 4, 0, 0]} />
+            return <Bar dataKey={yKey} fill={color} radius={[4, 4, 0, 0]} />
     }
 }
 
 function DistributionChart({ data, type, xKey, yKey, height = 288 }) {
+    const theme = useTheme()
     const Chart = CHART_COMPONENTS[type] ?? BarChart
+    const tick = { fill: theme.palette.text.secondary, fontSize: 12 }
 
     return (
         <ResponsiveContainer width="100%" height={height}>
             <Chart data={data}>
-                <CartesianGrid stroke="var(--color-slate-200)" strokeDasharray="3 3" />
-                <XAxis dataKey={xKey} tick={{ fill: 'var(--color-slate-500)', fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fill: 'var(--color-slate-500)', fontSize: 12 }}
-                />
+                <CartesianGrid stroke={theme.palette.divider} strokeDasharray="3 3" />
+                <XAxis dataKey={xKey} tick={tick} />
+                <YAxis allowDecimals={false} tick={tick} />
                 <Tooltip
                     contentStyle={{
-                        backgroundColor: 'var(--color-white)',
-                        border: '1px solid var(--color-slate-200)',
-                        borderRadius: 8,
+                        backgroundColor: theme.palette.background.paper,
+                        border: `1px solid ${theme.palette.divider}`,
+                        borderRadius: theme.shape.borderRadius,
                     }}
-                    labelStyle={{ color: 'var(--color-slate-900)' }}
+                    labelStyle={{ color: theme.palette.text.primary }}
                 />
-                {renderSeries(type, yKey)}
+                {renderSeries(type, yKey, theme.palette.primary.main)}
             </Chart>
         </ResponsiveContainer>
     )
